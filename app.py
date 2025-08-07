@@ -18,7 +18,7 @@ chat_running = False
 
 window = Tk()
 window.geometry("600x500")
-window.title("Omegle Chat")
+window.title("Omegle")
 
 title = Label(window, font=("Arial", 50), text="Omegle")
 title.pack(pady=10)
@@ -47,7 +47,7 @@ roomName = "Room" + str(document_count + 1)
 
 
 
-# Send a message
+
 def send_message(event=None):
     running = True
     while running:
@@ -79,7 +79,7 @@ def send_message(event=None):
       
 
 
-# Listen for messages
+#Live messages
 def listen_to_messages(room_id):
     messages_ref = db.collection("Room").document(room_id).collection("Messages").order_by("timestamp")
 
@@ -97,7 +97,7 @@ def listen_to_messages(room_id):
     messages_ref.on_snapshot(on_snapshot)
 
 
-# Start chat
+
 def start_chat():
     global room_id
     listen_thread = threading.Thread(target=listen_to_messages, args=(room_id,))
@@ -107,7 +107,7 @@ def start_chat():
     message_entry.bind("<Return>", send_message)
 
 
-# Check for an available rooms
+# Check for emty room
 def check_empty_room():
     global room_id
 
@@ -160,3 +160,4 @@ def submit_username(event=None):
 username_entry.bind("<Return>", submit_username)
 
 window.mainloop()
+
